@@ -86,7 +86,7 @@ Only 85 variants are chemically correctable: 54 by an adenine base editor and 31
 
 ![](results/fig2.png)
 
-**Figure 2.** Spectrum coverage by strategy: per-mutation base editing (upper bound 21.5%) versus mutation-agnostic whole-gene insertion. The 100% shown for insertion is theoretical coverage of the reported variant spectrum by a single reagent — not a claim about efficacy, delivery or safety.
+**Figure 2.** Spectrum coverage by strategy: per-mutation base editing with conventional adenine and cytosine editors (upper bound 21.5%) versus mutation-agnostic whole-gene insertion. Transversion editors raise the left-hand bar to 51.9%. The 100% shown for insertion is theoretical coverage of the reported variant spectrum by a single reagent — not a claim about efficacy, delivery or safety.
 
 ### Transversion base editors move the ceiling, and more than double it
 
