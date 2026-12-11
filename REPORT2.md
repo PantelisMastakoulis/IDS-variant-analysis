@@ -8,23 +8,22 @@ October 2026
 
 ## Summary
 
-An earlier analysis of this dataset put an upper bound of 21.5% on the share of pathogenic *IDS* variants that base editing could address, and said plainly that this was a ceiling rather than a realistic rate.
+An earlier analysis of this dataset put an upper bound of 21.5% on the share of pathogenic *IDS* variants that a conventional adenine or cytosine base editor could address, and said plainly that this was a ceiling rather than a realistic rate.
 
-This analysis closes that gap. Once PAM availability, the editing window and bystander editing are taken into account, the figure for a conventional SpCas9 base editor is **1.3%**. Relaxing the PAM requirement raises it to 13.2% at best. Narrowing the editing window raises it further, to 18.0%. Neither reaches 21.5%, because that ceiling is set by the chemistry of the editors and nothing about guide design can move it.
+This analysis closes that gap. Once PAM availability, the editing window and bystander editing are taken into account, the figure for a conventional SpCas9 base editor is **1.3%**. Relaxing the PAM requirement raises it to 13.2% at best. Narrowing the editing window raises it further, to 18.0%. Neither reaches 21.5%, because that ceiling is set by the chemistry of the editors, and nothing about guide design can move it. A different chemistry can, and the preceding report now quantifies that separately.
 
 A further step asks whether each bystander actually changes the protein. Judged
 that way, the SpCas9 figure rises from 1.3% to **2.5%**, the PAM-less figure from
 13.2% to **16.5%**, and a three-position window reaches **19.5%** — ninety per cent
 of the chemical ceiling. The bystander barrier is therefore largely a matter of
 window width rather than of sequence: fourteen of the fifteen variants that no
-PAM can reach fail by a single neighbouring base. What does not move is the
-ceiling itself.
+PAM can reach fail by a single neighbouring base. What does not move is the ceiling itself — not for any amount of guide, window or nuclease engineering. It moves only for a different editing chemistry, which is outside the scope of this report.
 
 ---
 
 ## Rationale
 
-The preceding report concluded that at most 85 of 395 pathogenic *IDS* variants are chemically correctable, and listed three things it had not modelled: whether a PAM is available, whether the target base falls inside the editing window, and whether neighbouring bases would be changed at the same time. All three can only lower the number. How far was not known.
+The preceding report concluded that at most 85 of 395 pathogenic *IDS* variants are correctable by conventional adenine or cytosine base-editing chemistry, and listed three things it had not modelled: whether a PAM is available, whether the target base falls inside the editing window, and whether neighbouring bases would be changed at the same time. All three can only lower the number. How far was not known.
 
 This analysis answers that. For each of the 85 variants it asks whether a guide RNA exists that places the target base in the editing window with a valid PAM — and if one does, whether it would edit that base and nothing else.
 
@@ -37,6 +36,8 @@ This analysis answers that. For each of the 85 variants it asks whether a guide 
 **Checking the coordinates first.** Genomic positions came from the ClinVar export, which also reports the reference base at each position. Before anything else, every single-nucleotide variant was checked against the retrieved sequence: does the base found there match the base ClinVar reports? All 229 agreed, with no exceptions. Nothing further was attempted until this passed, because an error here would have been invisible and would have corrupted every number that followed.
 
 **Which editor corrects which variant.** Correcting a variant means installing the reverse of the change that caused it. An adenine base editor writes A to G; a cytosine base editor writes C to T; either can act on whichever strand carries the base. Applying this gives 85 correctable variants, 54 for an adenine editor and 31 for a cytosine editor — the same classification as the earlier report, reached independently. The strand carrying the base to be edited was recorded, because the PAM has to sit on that same strand.
+
+Throughout this report, "the chemical ceiling" means those 85 variants. Transversion base editors raise that ceiling, as the preceding report sets out; everything below is computed inside the 85, so every percentage here is a share of what conventional ABE and CBE chemistry allows.
 
 **What counts as a usable guide.** A guide was modelled as 20 bases of protospacer with the PAM immediately after it, and an editing window covering positions 4 to 8 of the protospacer, counted from the end furthest from the PAM. For each variant there are five ways to place the protospacer so that the target base lands in the window, and all five were tested.
 
@@ -124,7 +125,7 @@ Relaxing the PAM is worth a lot. SpG roughly triples coverage over SpCas9, and S
 
 But once clean editing is required, an editor with no PAM requirement whatsoever still reaches only 52 of the 85 variants — 13.2% of the spectrum. The other 33 carry a bystander in every possible placement of the window, and no amount of PAM engineering removes it.
 
-This means the 21.5% in the earlier report was generous. It is the ceiling for correction of any kind. The ceiling for correcting one base and leaving the rest alone is lower.
+This means the 21.5% in the earlier report was generous. It is the ceiling for conventional ABE and CBE correction, clean or otherwise. The ceiling for correcting one base and leaving the rest alone is lower.
 
 ### A narrower window closes most of what remains
 
@@ -280,11 +281,11 @@ small a number to support a claim.
 
 ## Implication
 
-The earlier report argued that allelic diversity puts MPS II beyond the reach of per-mutation correction at scale, and that 21.5% was an upper bound. Both hold. What has changed is which of the three constraints does the work.
+The earlier report argued that allelic diversity puts MPS II beyond the reach of per-mutation correction at scale, and that 21.5% was an upper bound for conventional ABE and CBE chemistry. Both hold. What has changed is which of the three constraints does the work.
 
 Two of them are engineering problems, and both give way. PAM flexibility takes protein-level coverage from 2.5% to 16.5%. A narrower window takes it to 19.5% — just over ninety per cent of what the chemistry allows. Counted strictly, with any bystander disqualifying a guide, the same two levers stop at 18.0%. Either way, the bystander barrier turns out to be largely a question of how wide the window is, and fourteen of the fifteen variants it still blocks are blocked by a single base.
 
-The third constraint does not give way at all. Base editors install transitions, four fifths of the reported spectrum needs something else, and no guide, window or nuclease changes that. Nor does the dispersion of the spectrum across 167 codons, which is a property of the gene.
+The third constraint does not give way to anything examined here. Conventional base editors install transitions, four fifths of the reported spectrum needs something else, and no guide, window or nuclease changes that. It is worth being precise about what this does and does not say: it is a statement about guide design, not about base editing as a field. Transversion base editors raise the chemical ceiling from 21.5% to 51.9% of the spectrum, as the preceding report sets out, and the geometric constraints quantified here were not recomputed for them. What survives either way is the 42.0% of the spectrum that consists of insertions and deletions, and the dispersion of the spectrum across 167 codons, which is a property of the gene.
 
 A strategy that does not care which variant a patient carries is not bound by any of this. Guides, windows and PAMs have no bearing on the insertion of a complete working copy of the gene, which covers the reported spectrum with one reagent whatever the variant. That remains a claim about coverage, not about efficacy, delivery or safety.
 

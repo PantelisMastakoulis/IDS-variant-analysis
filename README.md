@@ -21,9 +21,7 @@ Any mistakes here are mine.
 
 I pulled every pathogenic and likely pathogenic *IDS* variant from ClinVar
 (395 of them), sorted them by what kind of change they are, and asked, for each
-one, whether a base editor could in principle restore the reference sequence. I
-was deliberately generous: I ignored PAM availability, the editing window and
-bystander bases. So the number I get is a ceiling, not a realistic rate.
+one, whether a conventional base editor could in principle restore the reference sequence. I was deliberately generous: I ignored PAM availability, the editing window and bystander bases. So the number I get is a ceiling, not a realistic rate.
 
 ## What I found
 
@@ -31,19 +29,27 @@ bystander bases. So the number I get is a ceiling, not a realistic rate.
 conventional ABE or CBE**, judged on the nucleotide change alone. 54 would need
 an ABE, 31 a CBE.
 
-The rest are out of reach for two separate reasons. 166 (42%) are insertions or
-deletions: base editors change what a base *is*, not how many there are, so no
-base editor will ever touch them. Another 144 are single-nucleotide
-substitutions, but transversions — outside the scope of conventional ABE and
-CBE chemistry.
+The rest are outside that chemistry for two separate reasons. 166 (42%) are
+insertions or deletions: base editors change what a base *is*, not how many
+there are, so no base editor will ever touch them. Another 144 are
+single-nucleotide substitutions, but transversions — outside the scope of
+conventional ABE and CBE chemistry.
+
+Those 144 are not permanently out of reach. Transversion base editors exist, and
+three of the four chemistries have been shown in mammalian cells: C-to-G,
+A-to-C and A-to-T. Admitting those raises the ceiling from 21.5% to **51.9%** —
+205 of the 395. The fourth, C-to-A, has so far only been shown in *E. coli*;
+with it the figure would be 58.0%, which is exactly the number of
+single-nucleotide substitutions in the set. The 166 indels stay out whatever the
+chemistry.
 
 **And there is no common mutation to target.** 347 variants fall across 167
 different codons. The most frequently hit codon accounts for 7 of them — two
 per cent. Half the codons carry a single variant each.
 
-So a per-mutation base-editing strategy does not scale here: you would need a
-new reagent for almost every variant, and four fifths of the reported spectrum
-lies outside conventional ABE and CBE chemistry altogether.
+So a per-mutation base-editing strategy does not scale here, and that conclusion
+does not depend on the chemistry at all: you would need a new reagent for almost
+every variant, whichever editor it is built on.
 
 ## The second question: how far below the ceiling the real number sits
 
@@ -82,8 +88,9 @@ Relaxing the PAM requirement helps a great deal and then stops: even an editor
 with no PAM requirement whatsoever reaches only 13.2% with a strictly
 bystander-free guide, or **16.5%** judged at the level of the protein. Narrowing
 the editing window from five positions to three lifts that to **19.5%** — just
-over ninety per cent of what the chemistry allows, and never past 21.5%, because
-that ceiling belongs to the chemistry and not to any reagent.
+over ninety per cent of what conventional ABE and CBE chemistry allows, and
+never past 21.5%, because that ceiling is set by the chemistry and not by guide
+design.
 
 Which means the bystander problem is mostly a question of how wide the editing
 window is. Of the fifteen variants that no PAM reaches cleanly, fourteen are
@@ -92,9 +99,12 @@ them. **Five** variants in the whole gene carry a protein-changing bystander in
 every possible placement, and no amount of guide design reaches those.
 
 So the first report was generous, but not in the way I expected. Two of the three
-constraints turned out to be engineering problems that give way. The one that
-does not is the chemistry: base editors install transitions, and four fifths of
-the reported spectrum needs something else.
+constraints turned out to be engineering problems that give way. The third, the
+chemistry, does not give way to guide design at all — conventional ABE and CBE
+install transitions, and four fifths of the reported spectrum needs something
+else. It does give way to a different chemistry. Transversion base editors,
+which I had left out, more than double the ceiling, to 51.9%; that is in the
+first report now.
 
 ## What I am not claiming
 
@@ -117,10 +127,11 @@ hard-edged window more than I would like. All of this is set out in the second
 report.
 
 And I did not model prime editing, which would extend the range of correctable
-variants, including transversions and small indels. It remains
-variant-specific: the edit is encoded in the pegRNA, so a different variant
-needs a different pegRNA, and efficiency varies enough with sequence context
-that each one has to be tested. The scaling problem is reduced, not removed.
+variants, including the small indels that no base editor of any chemistry
+reaches. It remains variant-specific: the edit is encoded in the pegRNA, so a
+different variant needs a different pegRNA, and efficiency varies enough with
+sequence context that each one has to be tested. The scaling problem is reduced,
+not removed.
 
 ## Two things that cost me time
 

@@ -8,7 +8,7 @@ October 2026
 
 ## Summary
 
-Analysis of 395 pathogenic and likely pathogenic *IDS* variants from ClinVar indicates that at most 21.5% are chemically addressable by current base editors, and that the most frequently affected codon accounts for only 2% of annotated variants. These two properties — chemical inaccessibility and the absence of prevalent alleles — are features of the mutational architecture of the gene rather than limitations of any particular reagent, and they place MPS II in a different regime from monogenic diseases where per-mutation correction has succeeded.
+Analysis of 395 pathogenic and likely pathogenic *IDS* variants from ClinVar indicates that at most 21.5% are chemically addressable by conventional adenine and cytosine base editors, which install transitions only, and that the most frequently affected codon accounts for only 2% of annotated variants. Transversion base editors, which have been demonstrated in mammalian cells for three of the four transversion chemistries, raise that ceiling to 51.9%. The dispersion of the spectrum across 167 codons does not move: it is a property of the gene rather than a limitation of any reagent, and it places MPS II in a different regime from monogenic diseases where per-mutation correction has succeeded.
 
 ---
 
@@ -18,7 +18,7 @@ Genome editing has produced its clearest therapeutic successes in diseases with 
 
 Mucopolysaccharidosis type II is caused by loss-of-function variants in *IDS*, and more than seven hundred pathogenic variants have been described [2]. Whether this allelic heterogeneity constitutes a practical obstacle to per-mutation correction, or merely an inconvenience, has not been quantified.
 
-This analysis asks a narrow question: of the pathogenic *IDS* variants currently catalogued, what fraction could a base editor address even under maximally permissive assumptions?
+This analysis asks a narrow question: of the pathogenic *IDS* variants currently catalogued, what fraction could a conventional base editor address even under maximally permissive assumptions? Transversion chemistries are then admitted separately, to see how far they move that answer.
 
 ---
 
@@ -35,9 +35,9 @@ This analysis asks a narrow question: of the pathogenic *IDS* variants currently
 **Base-editing accessibility.** Accessibility was assessed under deliberately permissive assumptions. A variant was counted as addressable only if:
 
 1. it is a single-nucleotide substitution, since base editors alter base identity without changing sequence length; and
-2. the substitution required to restore the reference sequence is a transition achievable by a current editor — adenine base editors install A→G (T→C on the opposite strand) [5] and cytosine base editors install C→T (G→A on the opposite strand) [4].
+2. the substitution required to restore the reference sequence is a transition achievable by a conventional editor — adenine base editors install A→G (T→C on the opposite strand) [5] and cytosine base editors install C→T (G→A on the opposite strand) [4].
 
-Transversions are not achievable by either chemistry.
+Transversions are not achievable by either chemistry. They are achievable by transversion base editors, which are treated separately below rather than folded into the primary count, because the primary count is deliberately restricted to the two editor classes in established therapeutic use.
 
 PAM availability, position within the editing window, and bystander editing were **not** modelled. The resulting figure is therefore an upper bound; the achievable fraction is necessarily lower.
 
@@ -49,7 +49,7 @@ PAM availability, position within the editing window, and bystander editing were
 
 ### Two fifths of pathogenic *IDS* variants are structurally inaccessible to base editing
 
-Of the 395 variants analysed, **166 (42.0%)** are insertions, deletions, duplications or complex indels. Because base editors alter base identity without changing sequence length, these variants are not directly addressable by conventional base editors. Frameshift variants alone account for 135 (34.2%) of the set — the second largest consequence class after missense.
+Of the 395 variants analysed, **166 (42.0%)** are insertions, deletions, duplications or complex indels. Because base editors alter base identity without changing sequence length, these variants are not addressable by base editors of any chemistry. Frameshift variants alone account for 135 (34.2%) of the set — the second largest consequence class after missense.
 
 **Table 1. Molecular consequence of pathogenic *IDS* variants (n = 395)**
 
@@ -62,13 +62,13 @@ Of the 395 variants analysed, **166 (42.0%)** are insertions, deletions, duplica
 | In-frame indel | 17 | 4.3 |
 | Intron | 5 | 1.3 |
 
-### Among single-nucleotide variants, most require chemistry that does not exist
+### Among single-nucleotide variants, most lie outside conventional base-editing chemistry
 
-The remaining 229 variants (58.0%) are single-nucleotide substitutions and therefore candidates in principle. However, correcting a substitution requires installing the reverse change, and current base editors install transitions only. Of the 229 candidates, **144 (62.9%) arose through transversions** — G>C, G>T, C>A, C>G, T>G, T>A, A>T, A>C — for which no base editor is available.
+The remaining 229 variants (58.0%) are single-nucleotide substitutions and therefore candidates in principle. However, correcting a substitution requires installing the reverse change, and conventional ABEs and CBEs install transitions only. Of the 229 candidates, **144 (62.9%) arose through transversions** — G>C, G>T, C>A, C>G, T>G, T>A, A>T, A>C — for which no conventional ABE or CBE is available.
 
 Only 85 variants are chemically correctable: 54 by an adenine base editor and 31 by a cytosine base editor.
 
-> **This corresponds to 21.5% of all pathogenic *IDS* variants, and represents an upper bound before PAM availability, editing-window position and bystander editing are considered.**
+> **This corresponds to 21.5% of all pathogenic *IDS* variants, and represents an upper bound for conventional ABE and CBE chemistry, before PAM availability, editing-window position and bystander editing are considered.**
 
 **Table 2. Accessibility of *IDS* variants to base editing**
 
@@ -76,7 +76,7 @@ Only 85 variants are chemically correctable: 54 by an adenine base editor and 31
 |---|---:|---:|
 | Correctable by ABE | 54 | 13.7 |
 | Correctable by CBE | 31 | 7.8 |
-| SNV, transversion — no editor | 144 | 36.5 |
+| SNV, transversion — outside conventional ABE/CBE chemistry | 144 | 36.5 |
 | Indel — structurally out of reach | 166 | 42.0 |
 | **Total addressable** | **85** | **21.5** |
 
@@ -87,6 +87,28 @@ Only 85 variants are chemically correctable: 54 by an adenine base editor and 31
 ![](results/fig2.png)
 
 **Figure 2.** Spectrum coverage by strategy: per-mutation base editing (upper bound 21.5%) versus mutation-agnostic whole-gene insertion. The 100% shown for insertion is theoretical coverage of the reported variant spectrum by a single reagent — not a claim about efficacy, delivery or safety.
+
+### Transversion base editors move the ceiling, and more than double it
+
+The 21.5% above is the ceiling for conventional ABE and CBE chemistry, not for base editing as such. Glycosylase base editors install transversions by excising the deaminated base and letting repair resolve the abasic site, and three of the four transversion chemistries have been demonstrated in mammalian cells: C-to-G [11, 12], A-to-C [13, 14] and A-to-T [13]. C-to-A has been shown in *Escherichia coli* but not, to my knowledge, in mammalian cells [11].
+
+Each chemistry covers two of the twelve substitution types, because the same reaction read on the opposite strand is its complement. Classifying the 144 transversions by the correction each would require gives the following.
+
+**Table 3. How far each transversion chemistry moves the chemical ceiling (n = 395)**
+
+| Chemistry | Variants added | Chemical ceiling | % of 395 | Demonstrated in mammalian cells |
+|---|---:|---:|---:|---|
+| conventional ABE + CBE | — | 85 | 21.5 | yes |
+| A-to-C (with T-to-G on the opposite strand) | 51 | 136 | 34.4 | yes |
+| C-to-G (with G-to-C) | 44 | 129 | 32.7 | yes |
+| A-to-T (with T-to-A) | 25 | 110 | 27.8 | yes |
+| C-to-A (with G-to-T) | 24 | 109 | 27.6 | *E. coli* only |
+| **all three available in mammalian cells** | **120** | **205** | **51.9** | — |
+| all four | 144 | 229 | 58.0 | — |
+
+Two things follow. The chemical restriction is not a fixed property of base editing, and a claim that it is would be wrong: with the editors already published, the chemically reachable share of the *IDS* spectrum is 51.9% rather than 21.5%. But 58.0% is the true limit, and it is the limit for a reason that no chemistry addresses: it is exactly the number of single-nucleotide substitutions in the set. The 166 indels, 42.0% of the spectrum, remain outside base editing of any kind, because base editors change what a base is and not how many there are.
+
+Transversion editors also carry costs that the transition editors do not. Reported efficiencies are lower and more strongly dependent on sequence context, product purity is a live problem — the abasic intermediate can resolve to more than one base — and these figures count variants whose required chemistry exists, not variants for which a working guide has been designed and tested. The constraints examined in the companion report apply to a transversion editor as much as to an ABE, and were not recomputed for one here.
 
 ### No single codon dominates the reported *IDS* spectrum
 
@@ -108,7 +130,7 @@ Several constraints should be stated plainly.
 
 **A coverage gap exists between c.419 and c.1180.** No variants are catalogued in this interval in the filtered set. This is a property of the ClinVar query rather than of the download: the identical query re-run on 11 October 2026 returns the same 395 variants, with the same gap. It is unlikely to be biological — pathogenic variants in this interval are reported in the literature, for example c.879G>A (p.Gln293Gln), which has been shown to create an exonic splicing enhancer [3]. The gap more plausibly reflects under-reporting to ClinVar, or difficulty in unambiguously assigning variants in a region adjacent to the *IDS2* pseudogene, where recombination is known to occur. Its quantitative effect on the figures reported here cannot be determined from this dataset; if the unrepresented interval resembles the rest of the gene, the analysis understates rather than overstates the diversity of the spectrum.
 
-**The 21.5% figure is an upper bound** and should not be read as an achievable correction rate. Applying realistic constraints — PAM availability within the editing window, position of the target base within that window, and the presence of bystander bases — would reduce it, in some cases substantially. The direction of this bias is known even though its magnitude is not.
+**The 21.5% figure is an upper bound for one editor class**, and should not be read either as an achievable correction rate or as a limit on base editing. Applying realistic constraints — PAM availability within the editing window, position of the target base within that window, and the presence of bystander bases — would reduce it, in some cases substantially; the companion report quantifies this. Admitting transversion chemistries raises it, to 51.9% with the editors demonstrated in mammalian cells. The two corrections run in opposite directions and were not combined: that would require recomputing guide availability and bystander burden for each transversion editor's own window and PAM, which was not done here.
 
 **Prime editing was not modelled.** It is more permissive than base editing [6], accommodating transversions and small indels, and would therefore extend coverage beyond the figure reported here. It remains, however, variant-specific: the edit is encoded in the pegRNA, so a different variant requires a different pegRNA, and efficiency varies enough with sequence context that each must be validated. The scaling problem is reduced rather than removed.
 
@@ -116,9 +138,9 @@ Several constraints should be stated plainly.
 
 ## Implication
 
-The two findings reported here are properties of the gene rather than of any reagent. Allelic diversity cannot be engineered away, and the chemical restriction of base editors to transitions is intrinsic to the mechanism. Improvements in editor efficiency, specificity or delivery would not alter either result.
+Of the two findings reported here, one is a property of the gene and one is not. Allelic diversity cannot be engineered away: it is the architecture of the mutational spectrum. The chemical restriction is different — it belongs to the reagent, and it has already moved once. Conventional ABE and CBE reach 21.5% of the spectrum; adding the transversion chemistries demonstrated in mammalian cells reaches 51.9%. What does not move is the 42.0% of the spectrum that consists of insertions and deletions, which no base editor of any chemistry addresses.
 
-This places MPS II in a different category from the diseases where per-mutation correction has been taken furthest. In sickle cell disease a single shared allele defines the patient population; in Fanconi anaemia, correction efforts have targeted prevalent *FANCA* alleles. For *IDS*, no comparable shortcut exists: the most common codon accounts for seven of 347 annotated variants, and four fifths of the spectrum lies outside base-editing chemistry altogether.
+This places MPS II in a different category from the diseases where per-mutation correction has been taken furthest. In sickle cell disease a single shared allele defines the patient population; in Fanconi anaemia, correction efforts have targeted prevalent *FANCA* alleles. For *IDS*, no comparable shortcut exists: the most common codon accounts for seven of 347 annotated variants, and 42.0% of the spectrum lies outside base editing altogether even once transversion editors are counted.
 
 Approaches that are indifferent to the patient's specific variant — insertion of a complete functional coding sequence at a defined locus — would in principle address the entire reported spectrum with a single reagent. That is a statement about variant coverage, not about efficacy, delivery or safety, each of which would have to be established on its own. Recently described RNA-guided bridge recombinases [7, 10] were introduced on precisely this rationale: site-specific insertion of gene-sized fragments, their authors write, would enable "correction of multiallelic genetic disorders that cannot be addressed with small-scale edits" [10]. The present analysis offers a quantitative case for one such disorder.
 
@@ -145,6 +167,14 @@ Approaches that are indifferent to the patient's specific variant — insertion 
 9. Siegner SM, Ugalde L, Clemens A, Garcia-Garcia L, Bueren JA, Rio P, Karasu ME, Corn JE. Adenine base editing efficiently restores the function of Fanconi anemia hematopoietic stem and progenitor cells. *Nature Communications* 2022;13:6900. doi:10.1038/s41467-022-34479-z
 
 10. Pelea O, Tálas A, Fernández Carrera J, Mathis N, van de Venn L, Yeh CD, et al. Programmable genome editing in human cells using RNA-guided bridge recombinases. *Science* 2026;391:eadz1884. doi:10.1126/science.adz1884
+
+11. Zhao D, Li J, Li S, Xin X, Hu M, Price MA, et al. Glycosylase base editors enable C-to-A and C-to-G base changes. *Nature Biotechnology* 2021;39(1):35–40. doi:10.1038/s41587-020-0592-2
+
+12. Koblan LW, Arbab M, Shen MW, Hussmann JA, Anzalone AV, Doman JL, et al. Efficient C•G-to-G•C base editors developed using CRISPRi screens, target-library analysis, and machine learning. *Nature Biotechnology* 2021;39(11):1414–1425. doi:10.1038/s41587-021-00938-z
+
+13. Tong H, Wang X, Liu Y, Liu N, Li Y, Luo J, et al. Programmable A-to-Y base editing by fusing an adenine base editor with an N-methylpurine DNA glycosylase. *Nature Biotechnology* 2023;41:1080–1084. doi:10.1038/s41587-022-01595-6
+
+14. Chen L, Hong M, Luan C, Gao H, Ru G, Guo X, et al. Adenine transversion editors enable precise, efficient A•T-to-C•G base editing in mammalian cells and embryos. *Nature Biotechnology* 2024;42(4):638–650. doi:10.1038/s41587-023-01821-9
 
 ---
 
