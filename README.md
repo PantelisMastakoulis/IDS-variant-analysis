@@ -5,9 +5,10 @@ variant data. I used it to ask a question about mucopolysaccharidosis type II:
 if genome editing is going to treat MPS II one day, how much of the *IDS*
 mutation spectrum could a base editor actually reach?
 
-There are two parts to this. The first asks what base-editing chemistry allows
+There are three parts to this. The first asks what base-editing chemistry allows
 in principle. The second asks what is left once guide RNAs, PAM sites and
-neighbouring bases are taken into account.
+neighbouring bases are taken into account. The third asks what changes when the
+editor is not SpCas9 — when it is small enough to be delivered from a single AAV.
 
 ## What this is, and what it is not
 
@@ -106,6 +107,38 @@ else. It does give way to a different chemistry. Transversion base editors,
 which I had left out, more than double the ceiling, to 51.9%; that is in the
 first report now.
 
+## The third question: what if the editor is not SpCas9
+
+Everything above assumes SpCas9. That is not a free assumption. An AAV vector
+holds about 5 kb including its ITRs, which is not enough for full-length SpCas9
+together with its guide RNA, so an SpCas9 base editor cannot be delivered from a
+single vector. There are two published ways to make the editor small enough to
+fit, and I ran both through the same funnel.
+
+They go in opposite directions. **evoCjCas9**, an evolved version of the smallest
+Cas9 known, leaves **33 of the 395 variants** correctable without changing the
+protein, against **10** for SpCas9. The ceiling is 65. So the small enzyme reaches
+about half of what any guide design could reach, and SpCas9 about a sixth. The
+compact editor is not a compromise here — it is the better one, and it happens to
+be the one that fits.
+
+The gain is not from the small size, and that is worth saying. Wild-type CjCas9
+finds a guide for three of the 85 variants and a clean one for none: its PAM is
+too restrictive to be useful whatever its size. All of the gain comes from the
+broadened PAM that directed evolution produced.
+
+The other route loses. **HNHx-ABE** shrinks SpCas9 by replacing a domain with the
+deaminase, which shifts the editing window from positions 4-8 to 7-14. Under NGG
+that finds more guides — 13 rising to 19 — and fewer usable ones — 5 falling to
+1. A wider window catches more PAM sites and more bystanders at once, and here
+the second effect is much the larger.
+
+And what costs is the width, not the shift. With no PAM requirement a 4-8 window
+and a 7-11 window of the same width give exactly the same answer, 40 of 54, while
+the wider 7-14 gives 21. That is the same conclusion the second report reached
+from a different pair of windows — found again at a different width, on a
+different subset.
+
 ## What I am not claiming
 
 ClinVar tells you what has been *reported*, not how common a variant is in
@@ -118,13 +151,20 @@ filtered set at all — I do not think that is biology, more likely
 under-reporting or the *IDS2* pseudogene making assignment hard nearby. If
 anything, that makes the spectrum look less diverse than it really is.
 
-The second analysis models geometry, not kinetics. Editing windows have soft
-edges in reality, and I did not look at off-target binding. Where a bystander
+The second and third analyses model geometry, not kinetics. Editing windows have soft edges in reality, and I did not look at off-target binding. Where a bystander
 leaves the amino acid unchanged I treat the guide as clean, which says nothing
 about any effect on splicing or on translation. And since fourteen of the
 fifteen hardest variants are decided by a single base, the numbers lean on that
 hard-edged window more than I would like. All of this is set out in the second
 report.
+
+The third analysis carries one assumption that matters more than the others.
+Every evoCjCas9 number above uses the 4-8 editing window of an ordinary adenine
+base editor, because I do not know the real window of a base editor built on
+evoCjCas9 — and that same analysis is what shows the window matters more than
+the PAM. If it is wider than 4-8, the 33 is too high. I also did not look at
+specificity, and a relaxed PAM is not free there: an enzyme that recognises many
+more sites has many more places where it could bind.
 
 And I did not model prime editing, which would extend the range of correctable
 variants, including the small indels that no base editor of any chemistry
@@ -153,6 +193,7 @@ where both are available, with no exceptions.
 | `How_I_did_this_and_why.pdf` | The reasoning behind every decision, and the two errors I caught |
 | `REPORT.pdf` | What base-editing chemistry allows in principle |
 | `REPORT2.pdf` | What is left once guides, PAM sites and bystanders are counted |
+| `REPORT3.pdf` | What changes when the editor is small enough to fit in one AAV |
 | `01_explore_variants.ipynb` | The first analysis |
 | `02_pam_accessibility.ipynb` | The second analysis |
 | `03_bystander_consequences.ipynb` | Whether each bystander edit changes the protein |
